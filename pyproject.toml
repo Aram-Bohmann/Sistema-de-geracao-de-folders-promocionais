@@ -1,0 +1,30 @@
+# pyproject.toml
+[project]
+name = "sistema-folders-promocionais"
+version = "0.1.0"
+description = "Geracao de folders de ofertas com identidade visual padronizada."
+authors = [{ name = "Aram Bohmann Leite da Luz" }]
+readme = "README.md"
+requires-python = ">=3.11,<4.0"
+dependencies = ["streamlit (>=1.68.0,<2.0.0)", "pillow (>=13.0.0,<14.0.0)", "openpyxl (>=3.1.5,<4.0.0)"]
+
+[tool.poetry]
+package-mode = false
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+markers = [
+    "lento: testes demorados (ex.: remocao de fundo); pule com -m \"not lento\"",
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.2.0,<10.0.0)"
+]
