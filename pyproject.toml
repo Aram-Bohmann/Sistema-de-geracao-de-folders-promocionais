@@ -6,7 +6,7 @@ description = "Geracao de folders de ofertas com identidade visual padronizada."
 authors = [{ name = "Aram Bohmann Leite da Luz" }]
 readme = "README.md"
 requires-python = ">=3.11,<4.0"
-dependencies = ["streamlit (>=1.68.0,<2.0.0)", "pillow (>=13.0.0,<14.0.0)", "openpyxl (>=3.1.5,<4.0.0)"]
+dependencies = ["streamlit (>=1.68.0,<2.0.0)", "pillow (>=13.0.0,<14.0.0)", "openpyxl (>=3.1.5,<4.0.0)", "rembg[cpu] (>=2.0.60,<2.0.92)"]
 
 [tool.poetry]
 package-mode = false
