@@ -21,29 +21,44 @@ def renderizar_folder(produto: Produto, modelo: ModeloVisual,
     if formato not in modelo.formatos:
         raise ErroModelo(f"Modelo '{modelo.id}' não tem o formato '{formato}'.")
     tela = modelo.formatos[formato]
-    tamanho = (tela.largura, tela.altura)
+    imagem = criar_tela(
+        (tela.largura, tela.altura), tela.fundo,
+        modelo.cor("fundo") if tela.fundo is None else None,
+    )
+    desenhar_produto(imagem, modelo, tela.areas, produto, placeholder)
+    if "selo" in tela.areas and logo:
+        colar_imagem(imagem, tela.areas["selo"], BytesIO(logo))
+    return imagem
 
-    if tela.fundo is None:
-        imagem = Image.new("RGBA", tamanho, modelo.cor("fundo"))
-    else:
-        with Image.open(tela.fundo) as base:
-            imagem = base.convert("RGBA").resize(tamanho, Image.Resampling.LANCZOS)
 
-    areas = tela.areas
+def criar_tela(
+    tamanho: tuple[int, int], fundo: str | None, cor: str | None
+) -> Image.Image:
+    """Tela RGBA com a imagem de fundo redimensionada ou, sem ela, a cor."""
+    if fundo is None:
+        return Image.new("RGBA", tamanho, cor)
+    with Image.open(fundo) as base:
+        return base.convert("RGBA").resize(tamanho, Image.Resampling.LANCZOS)
+
+
+def desenhar_produto(
+    imagem: Image.Image,
+    modelo: ModeloVisual,
+    areas: dict[str, Area],
+    produto: Produto,
+    placeholder: Path = Path("assets/placeholders/produto.png"),
+) -> None:
+    """Desenha a oferta nas áreas informadas; área ausente é ignorada."""
     if "foto" in areas:
         origem = BytesIO(produto.foto) if produto.foto else _RAIZ / placeholder
-        _colar(imagem, areas["foto"], origem)
+        colar_imagem(imagem, areas["foto"], origem)
     if "nome" in areas and produto.nome.strip():
-        _escrever(imagem, modelo, areas["nome"], produto.nome)
+        escrever_texto(imagem, modelo, areas["nome"], produto.nome)
     if "beneficios" in areas:
         _beneficios(imagem, modelo, areas["beneficios"], produto.descricoes)
     _precos(imagem, modelo, areas, produto)
     if "preco_cnpj" in areas and produto.preco_cnpj is not None:
         _faixa_cnpj(imagem, modelo, areas["preco_cnpj"], produto)
-    if "selo" in areas and logo:
-        _colar(imagem, areas["selo"], BytesIO(logo))
-
-    return imagem
 
 
 def encaixar_imagem(imagem: Image.Image, largura: int, altura: int) -> Image.Image:
@@ -63,7 +78,10 @@ def _caixa(area: Area) -> tuple[int, int, int, int]:
     return area.x, area.y, area.largura, area.altura
 
 
-def _colar(imagem: Image.Image, area: Area, origem: BytesIO | Path) -> None:
+def colar_imagem(
+    imagem: Image.Image, area: Area, origem: BytesIO | Path
+) -> None:
+    """Encaixa a imagem na área, respeitando a transparência."""
     with Image.open(origem) as aberta:
         # Fotos de celular guardam a rotação no EXIF.
         figura = ImageOps.exif_transpose(aberta).convert("RGBA")
@@ -94,11 +112,13 @@ def _ajustar_preco(modelo: ModeloVisual, area: Area, texto: str) -> TextoAjustad
     return ajustado
 
 
-def _escrever(
+def escrever_texto(
     imagem: Image.Image, modelo: ModeloVisual, area: Area, texto: str
 ) -> None:
+    """Escreve na área; a opção max_linhas da área limita as linhas."""
+    limite = area.extras.get("max_linhas")
     desenhar_texto(
-        imagem, _caixa(area), _ajustar(modelo, area, texto),
+        imagem, _caixa(area), _ajustar(modelo, area, texto, max_linhas=limite),
         modelo.cor(area.cor or "texto"), area.alinhamento,
     )
 
@@ -139,9 +159,11 @@ def _preco_riscado(
     imagem: Image.Image, modelo: ModeloVisual, area: Area, texto: str
 ) -> None:
     cor = modelo.cor(area.cor or "texto")
-    camada = Image.new("RGBA", imagem.size, (0, 0, 0, 0))
+    camada = Image.new("RGBA", (area.largura, area.altura), (0, 0, 0, 0))
     ajustado = _ajustar_preco(modelo, area, texto)
-    desenhar_texto(camada, _caixa(area), ajustado, cor, area.alinhamento)
+    desenhar_texto(
+        camada, (0, 0, area.largura, area.altura), ajustado, cor, area.alinhamento
+    )
     # Mede o que foi desenhado para o risco cair no meio do texto.
     esquerda, topo, direita, base = camada.getbbox()
     meio = (topo + base) // 2
@@ -150,7 +172,7 @@ def _preco_riscado(
         fill=cor,
         width=max(2, ajustado.fonte.size // 12),
     )
-    imagem.alpha_composite(camada)
+    imagem.alpha_composite(camada, (area.x, area.y))
 
 
 def _faixa_cnpj(
