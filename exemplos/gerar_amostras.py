@@ -1,5 +1,5 @@
 # exemplos/gerar_amostras.py
-"""Salva 6 casos típicos em exemplos/saida/ para conferência visual."""
+"""Salva 6 posts e um encarte em exemplos/saida/ para conferência visual."""
 
 from decimal import Decimal as D
 from io import BytesIO
@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw
 
 from src.dados.produto import Produto
 from src.renderizacao.config_modelo import carregar_modelo
+from src.renderizacao.encarte import renderizar_encarte
 from src.renderizacao.folder import renderizar_folder
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -54,7 +55,14 @@ def main() -> None:
     destino.mkdir(exist_ok=True)
     for nome, produto in casos.items():
         renderizar_folder(produto, modelo, logo=logo).save(destino / f"{nome}.png")
-    print(f"{len(casos)} amostras salvas em {destino}")
+
+    paginas = renderizar_encarte(
+        (list(casos.values()) * 3)[:14], modelo, logo=logo,
+        validade="Ofertas válidas até 20/12 ou enquanto durarem os estoques",
+    )
+    for numero, pagina in enumerate(paginas, start=1):
+        pagina.save(destino / f"encarte_pagina_{numero}.png")
+    print(f"{len(casos)} posts e {len(paginas)} páginas de encarte em {destino}")
 
 
 if __name__ == "__main__":
