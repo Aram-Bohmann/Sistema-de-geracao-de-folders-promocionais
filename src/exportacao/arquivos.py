@@ -21,9 +21,9 @@ def imagem_para_bytes(imagem: Image.Image, formato: Literal['PNG', 'JPG', 'PDF']
     if formato == "PNG":
         imagem.save(saida, "PNG", dpi=(dpi, dpi))
     elif formato == "JPG":
-        _sobre_branco(imagem).save(saida, "JPEG", quality=qualidade, dpi=(dpi, dpi))
+        sobre_branco(imagem).save(saida, "JPEG", quality=qualidade, dpi=(dpi, dpi))
     elif formato == "PDF":
-        _sobre_branco(imagem).save(saida, "PDF", quality=qualidade, resolution=dpi)
+        sobre_branco(imagem).save(saida, "PDF", quality=qualidade, resolution=dpi)
     else:
         raise ValueError(f"Formato inválido: {formato!r}. Use PNG, JPG ou PDF.")
     return saida.getvalue()
@@ -44,7 +44,7 @@ def nome_arquivo(
     return f"{base}_{modelo_id}_{formato}.{extensao.lower().lstrip('.')}"
 
 
-def _sobre_branco(imagem: Image.Image) -> Image.Image:
+def sobre_branco(imagem: Image.Image) -> Image.Image:
     """JPG e PDF não têm transparência: compõe sobre branco."""
     frente = imagem.convert("RGBA")
     fundo = Image.new("RGBA", frente.size, "white")
