@@ -5,7 +5,11 @@ import streamlit as st
 
 from src.dados.produto import Produto, converter_preco
 from src.dados.validacao import tem_erro, validar_produto
-from src.exportacao.arquivos import imagem_para_bytes, nome_arquivo
+from src.exportacao.arquivos import (
+    dpi_para_largura,
+    imagem_para_bytes,
+    nome_arquivo,
+)
 from src.interface.comum import escapar
 from src.renderizacao.config_modelo import ErroModelo, ModeloVisual
 from src.renderizacao.folder import renderizar_folder
@@ -16,6 +20,23 @@ _PRECOS = (
     ("preco_por", "Preço na promoção (por)"),
     ("preco_cnpj", "Preço CNPJ com I.E."),
 )
+
+
+@st.cache_data(show_spinner="Gerando o folder…", max_entries=6)
+def _gerar_arquivos(
+    produto: Produto, modelo: ModeloVisual, logo: bytes | None,
+    tamanho: tuple[int, int],
+) -> tuple[bytes, bytes, bytes]:
+    """Prévia leve, PNG e JPG. Guardado para não refazer a cada clique."""
+    imagem = renderizar_folder(produto, modelo, _FORMATO, logo=logo, tamanho=tamanho)
+    previa = imagem.copy()
+    previa.thumbnail((900, 900))
+    dpi = dpi_para_largura(imagem.width)
+    return (
+        imagem_para_bytes(previa, "PNG"),
+        imagem_para_bytes(imagem, "PNG", dpi=dpi),
+        imagem_para_bytes(imagem, "JPG", dpi=dpi),
+    )
 
 
 def mostrar_pagina_individual() -> None:
@@ -93,22 +114,26 @@ def _resultado(modelo: ModeloVisual) -> None:
     if tem_erro(avisos):
         return
 
+    tamanho = st.session_state["tamanho"]
     try:
-        imagem = renderizar_folder(
-            produto, modelo, _FORMATO, logo=st.session_state.get("logo")
+        previa, png, jpg = _gerar_arquivos(
+            produto, modelo, st.session_state.get("logo"), tamanho
         )
     except ErroModelo as erro:
         st.error(escapar(str(erro)))
         return
 
-    st.image(imagem, width="stretch")
-    for coluna, (formato, mime) in zip(
-        st.columns(2), (("PNG", "image/png"), ("JPG", "image/jpeg"))
+    st.image(previa, width="stretch")
+    st.caption(f"{tamanho[0]} × {tamanho[1]} px")
+    medida = "x".join(map(str, tamanho))
+    for coluna, (formato, dados, mime) in zip(
+        st.columns(2),
+        (("PNG", png, "image/png"), ("JPG", jpg, "image/jpeg")),
     ):
         coluna.download_button(
             f"Baixar {formato}",
-            data=imagem_para_bytes(imagem, formato),
-            file_name=nome_arquivo(produto, modelo.id, _FORMATO, formato),
+            data=dados,
+            file_name=nome_arquivo(produto, modelo.id, medida, formato),
             mime=mime,
             on_click="ignore",
             width="stretch",

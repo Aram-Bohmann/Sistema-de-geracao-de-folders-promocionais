@@ -8,6 +8,11 @@ import streamlit as st
 from PIL import Image
 
 from src.renderizacao.config_modelo import ModeloVisual, listar_modelos
+from src.renderizacao.layout import (
+    LIMITE_MAXIMO,
+    LIMITE_MINIMO,
+    TAMANHOS,
+)
 
 _PASTA_MODELOS = Path(__file__).resolve().parents[2] / "modelos"
 
@@ -32,6 +37,8 @@ def mostrar_barra_lateral() -> None:
         elif st.session_state.get("logo"):
             st.image(st.session_state["logo"], width=140)
 
+        st.session_state["tamanho"] = _escolher_tamanho()
+
         if not modelos:
             st.session_state["modelo"] = None
             return
@@ -42,6 +49,25 @@ def mostrar_barra_lateral() -> None:
             key="modelo_id",
         )
     st.session_state["modelo"] = modelos[escolhido]
+
+
+def _escolher_tamanho() -> tuple[int, int]:
+    """Tamanho da imagem em pixels; a primeira opção é o padrão."""
+    opcoes = [*TAMANHOS, "Personalizado"]
+    escolha = st.selectbox("Tamanho da imagem", opcoes, key="tamanho_id")
+    if escolha in TAMANHOS:
+        return TAMANHOS[escolha]
+    esquerda, direita = st.columns(2)
+    parametros = {
+        "min_value": LIMITE_MINIMO, "max_value": LIMITE_MAXIMO, "step": 10,
+    }
+    largura = esquerda.number_input(
+        "Largura (px)", value=1080, key="largura_px", **parametros
+    )
+    altura = direita.number_input(
+        "Altura (px)", value=1920, key="altura_px", **parametros
+    )
+    return int(largura), int(altura)
 
 
 def escapar(texto: str) -> str:

@@ -10,7 +10,7 @@ from PIL import Image
 
 from src.dados.produto import Produto
 from src.dados.validacao import tem_erro, validar_produto
-from src.exportacao.arquivos import imagem_para_bytes, nome_arquivo
+from src.exportacao.arquivos import dpi_para_largura, imagem_para_bytes, nome_arquivo
 from src.exportacao.lote import gerar_zip, nomes_unicos
 from src.leitura.fotos import associar_fotos, fotos_do_zip
 from src.leitura.planilha import LinhaPlanilha, ResultadoLeitura, ler_planilha
@@ -63,6 +63,7 @@ def gerar_folders(
     remover_fundos: bool,
     fotos_tratadas: dict[str, bytes],
     ao_avancar: Callable[[int, int], None] = lambda feitos, total: None,
+    tamanho: tuple[int, int] | None = None,
 ) -> Geracao:
     """Gera os folders das linhas sem erro.
 
@@ -82,9 +83,11 @@ def gerar_folders(
                         "fundo; a foto original foi usada."
                     )
                 produto = replace(produto, foto=foto)
-            imagem = renderizar_folder(produto, modelo, logo=logo)
-            imagens.append(imagem_para_bytes(imagem, "PNG"))
-            nomes.append(nome_arquivo(produto, modelo.id, "post", "png"))
+            imagem = renderizar_folder(produto, modelo, logo=logo, tamanho=tamanho)
+            png = imagem_para_bytes(imagem, "PNG", dpi=dpi_para_largura(imagem.width))
+            imagens.append(png)
+            medida = "post" if tamanho is None else "x".join(map(str, tamanho))
+            nomes.append(nome_arquivo(produto, modelo.id, medida, "png"))
             miniaturas.append(_miniatura(imagem))
             produtos.append(produto)
         except Exception as erro:  # uma linha ruim não pode parar o lote

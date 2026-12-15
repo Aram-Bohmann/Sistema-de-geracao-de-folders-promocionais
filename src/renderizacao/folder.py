@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw, ImageOps
 from src.dados.formatacao import formatar_brl
 from src.dados.produto import Produto
 from src.renderizacao.config_modelo import Area, ErroModelo, ModeloVisual
+from src.renderizacao.layout import areas_para_tamanho
 from src.renderizacao.texto import TextoAjustado, ajustar_texto, desenhar_texto
 
 _RAIZ = Path(__file__).resolve().parents[2]
@@ -16,18 +17,27 @@ _RAIZ = Path(__file__).resolve().parents[2]
 
 def renderizar_folder(produto: Produto, modelo: ModeloVisual,
                       formato: str = 'post', logo: bytes | None = None,
-                      placeholder: Path = Path('assets/placeholders/produto.png')) -> Image.Image:
-    '''Retorna imagem RGBA no tamanho do formato. Não salva nada em disco.'''
+                      placeholder: Path = Path('assets/placeholders/produto.png'),
+                      tamanho: tuple[int, int] | None = None) -> Image.Image:
+    '''Retorna imagem RGBA no tamanho do formato (ou em `tamanho`, se informado).
+
+    Não salva nada em disco.
+    '''
     if formato not in modelo.formatos:
         raise ErroModelo(f"Modelo '{modelo.id}' não tem o formato '{formato}'.")
     tela = modelo.formatos[formato]
+    largura, altura = tamanho or (tela.largura, tela.altura)
+    areas = (
+        tela.areas if (largura, altura) == (tela.largura, tela.altura)
+        else areas_para_tamanho(tela, largura, altura)
+    )
     imagem = criar_tela(
-        (tela.largura, tela.altura), tela.fundo,
+        (largura, altura), tela.fundo,
         modelo.cor("fundo") if tela.fundo is None else None,
     )
-    desenhar_produto(imagem, modelo, tela.areas, produto, placeholder)
-    if "selo" in tela.areas and logo:
-        colar_imagem(imagem, tela.areas["selo"], BytesIO(logo))
+    desenhar_produto(imagem, modelo, areas, produto, placeholder)
+    if "selo" in areas and logo:
+        colar_imagem(imagem, areas["selo"], BytesIO(logo))
     return imagem
 
 
@@ -197,7 +207,7 @@ def _beneficios(
     if not textos:
         return
     marcador = area.extras.get("marcador", "")
-    espaco = 12
+    espaco = max(4, round(area.tamanho_max / 3))
     altura_maxima = (area.altura - espaco * (len(textos) - 1)) // len(textos)
 
     def montar(tamanho: int, altura: int) -> tuple[int, list[TextoAjustado]]:

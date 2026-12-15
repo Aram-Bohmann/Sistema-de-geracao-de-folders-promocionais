@@ -29,6 +29,11 @@ def imagem_para_bytes(imagem: Image.Image, formato: Literal['PNG', 'JPG', 'PDF']
     return saida.getvalue()
 
 
+def dpi_para_largura(largura: int) -> int:
+    """300 dpi para imagens de impressão (A4); 72 dpi para telas."""
+    return 300 if largura >= 2000 else 72
+
+
 def slug(texto: str) -> str:
     """"Ração Premium 15kg" -> "racao-premium-15kg"."""
     decomposto = unicodedata.normalize("NFKD", texto)
