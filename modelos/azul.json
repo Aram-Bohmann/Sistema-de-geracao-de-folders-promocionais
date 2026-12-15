@@ -1,0 +1,28 @@
+{
+  "id": "azul",
+  "nome": "Moderno Azul",
+  "fontes": {
+    "titulo": "assets/fontes/Montserrat-ExtraBold.ttf",
+    "texto": "assets/fontes/Montserrat-Regular.ttf",
+    "preco": "assets/fontes/Montserrat-ExtraBold.ttf"
+  },
+  "cores": {
+    "fundo": "#0D47A1", "titulo": "#FFFFFF", "texto": "#FFFFFF",
+    "preco_de": "#BBDEFB", "preco_por": "#FFEB3B", "faixa_cnpj": "#002171"
+  },
+  "formatos": {
+    "post": {
+      "largura": 1080, "altura": 1080,
+      "fundo": null,
+      "areas": {
+        "nome":       {"x": 60,  "y": 50,  "largura": 960,  "altura": 170, "fonte": "titulo", "tamanho_max": 76,  "tamanho_min": 36, "cor": "titulo", "alinhamento": "centro"},
+        "foto":       {"x": 60,  "y": 240, "largura": 520,  "altura": 540},
+        "beneficios": {"x": 610, "y": 250, "largura": 410,  "altura": 300, "fonte": "texto",  "tamanho_max": 36,  "tamanho_min": 22, "cor": "texto", "marcador": "•"},
+        "preco_de":   {"x": 610, "y": 570, "largura": 410,  "altura": 60,  "fonte": "texto",  "tamanho_max": 40,  "tamanho_min": 24, "cor": "preco_de"},
+        "preco_por":  {"x": 610, "y": 630, "largura": 410,  "altura": 150, "fonte": "preco",  "tamanho_max": 120, "tamanho_min": 60, "cor": "preco_por"},
+        "preco_cnpj": {"x": 0,   "y": 820, "largura": 1080, "altura": 90,  "fonte": "titulo", "tamanho_max": 44,  "tamanho_min": 26, "cor": "texto", "fundo": "faixa_cnpj", "rotulo": "CNPJ com I.E.: ", "alinhamento": "centro"},
+        "selo":       {"x": 900, "y": 930, "largura": 140,  "altura": 120}
+      }
+    }
+  }
+}
