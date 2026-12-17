@@ -14,7 +14,7 @@ from src.renderizacao.config_modelo import carregar_modelo
 from src.renderizacao.folder import encaixar_imagem, renderizar_folder
 
 MODELO = carregar_modelo(
-    Path(__file__).resolve().parents[1] / "modelos" / "classico.json"
+    Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "classico.json"
 )
 AREAS = MODELO.formatos["post"].areas
 

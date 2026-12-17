@@ -53,12 +53,14 @@ def mostrar_pagina_lote() -> None:
         st.caption("Na primeira vez, o modelo de IA é baixado da internet.")
     logo = st.session_state.get("logo")
     tamanho = st.session_state["tamanho"]
+    disposicao = st.session_state["disposicao"]
     opcoes = (
-        modelo.id, hashlib.sha256(logo or b"").hexdigest(), remover, tamanho
+        modelo.id, hashlib.sha256(logo or b"").hexdigest(), remover, tamanho,
+        disposicao,
     )
 
     if st.button("Gerar", type="primary", key="lote_gerar"):
-        _gerar(leitura.linhas, modelo, logo, remover, opcoes, tamanho)
+        _gerar(leitura.linhas, modelo, logo, remover, opcoes, tamanho, disposicao)
 
     if "lote_geracao" not in st.session_state:
         return
@@ -137,6 +139,7 @@ def _gerar(
     remover: bool,
     opcoes: tuple,
     tamanho: tuple[int, int],
+    disposicao: str,
 ) -> None:
     barra = st.progress(0.0, text="Gerando…")
 
@@ -145,9 +148,10 @@ def _gerar(
 
     geracao = gerar_folders(
         linhas, modelo, logo, remover,
-        st.session_state.setdefault("lote_fotos_tratadas", {}),
+        st.session_state.setdefault("fotos_tratadas", {}),
         avancar,
         tamanho,
+        disposicao,
     )
     barra.empty()
     st.session_state["lote_geracao"] = (opcoes, modelo, logo, geracao)

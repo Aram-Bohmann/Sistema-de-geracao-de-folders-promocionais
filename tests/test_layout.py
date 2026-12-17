@@ -14,7 +14,10 @@ from src.renderizacao.folder import renderizar_folder
 from src.renderizacao.layout import TAMANHO_PADRAO, TAMANHOS, areas_para_tamanho
 
 RAIZ = Path(__file__).resolve().parents[1]
-MODELOS = [carregar_modelo(RAIZ / "modelos" / f"{n}.json") for n in ("classico", "azul")]
+MODELOS = [
+    carregar_modelo(RAIZ / "tests" / "fixtures" / f"{n}.json")
+    for n in ("classico", "azul")
+]
 CASOS = [*TAMANHOS.values(), (1920, 1080), (300, 300), (800, 3000), (1000, 1010)]
 COMPLETO = Produto(
     "Pacote de 12 unidades", Decimal("49.90"), Decimal("38.90"), Decimal("35.90"),
@@ -95,6 +98,13 @@ def test_a4_a_tela_escolhe_o_tamanho() -> None:
     app.number_input(key="altura_px").set_value(628).run()
     assert app.session_state["tamanho"] == (1200, 628)
     assert not app.exception
+
+
+def test_a_previa_cabe_na_janela_e_o_fundo_vem_marcado() -> None:
+    app = AppTest.from_file(str(RAIZ / "app.py"), default_timeout=60).run()
+
+    assert any("100vh" in estilo.value for estilo in app.markdown)
+    assert app.checkbox(key="remover_fundo").value is True
 
 
 def test_gera_e_nomeia_o_arquivo_com_a_medida() -> None:

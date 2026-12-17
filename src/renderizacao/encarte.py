@@ -8,6 +8,7 @@ from PIL import Image
 
 from src.dados.produto import Produto
 from src.renderizacao.config_modelo import Area, FormatoModelo, ModeloVisual
+from src.renderizacao.decoracao import desenhar_decoracao
 from src.renderizacao.folder import (
     colar_imagem,
     criar_tela,
@@ -41,6 +42,8 @@ def renderizar_encarte(produtos: list[Produto], modelo: ModeloVisual,
         formato.fundo if formato else None,
         modelo.cores.get("fundo", "#FFFFFF"),
     )
+    if formato is not None and formato.decoracao:
+        desenhar_decoracao(base, modelo, formato.decoracao)
     if logo:
         colar_imagem(base, areas["logo"], BytesIO(logo))
     for nome, texto in (("cabecalho", titulo), ("rodape", validade)):
@@ -156,7 +159,7 @@ def _areas_da_celula(
     """Divide a célula em foto, nome e preços, em frações da altura."""
     titulo = _primeira(modelo.fontes, "titulo", "texto")
     preco = _primeira(modelo.fontes, "preco", "titulo")
-    texto = _primeira(modelo.cores, "texto", "titulo")
+    texto_faixa = _primeira(modelo.cores, "cnpj_texto", "texto", "titulo")
 
     def faixa(
         topo: float, parte: float, letra: float, fonte: str, cor: str, **extras: object
@@ -181,5 +184,5 @@ def _areas_da_celula(
                           _primeira(modelo.cores, "preco_de", "texto")),
         "preco_por": faixa(0.74, 0.16, 0.125, preco,
                            _primeira(modelo.cores, "preco_por", "texto")),
-        "preco_cnpj": faixa(0.91, 0.09, 0.06, titulo, texto, **cnpj),
+        "preco_cnpj": faixa(0.91, 0.09, 0.06, titulo, texto_faixa, **cnpj),
     }

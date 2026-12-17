@@ -1,9 +1,10 @@
 # src/renderizacao/layout.py
 """Adapta as áreas de um formato do modelo a qualquer tamanho de imagem."""
 
+import math
 from dataclasses import replace
 
-from src.renderizacao.config_modelo import Area, FormatoModelo
+from src.renderizacao.config_modelo import Area, FormatoModelo, ModeloVisual
 
 TAMANHO_PADRAO = (2480, 3508)
 TAMANHOS = {
@@ -37,6 +38,33 @@ _STORY = {
 _CENTRALIZADOS = ("nome", "preco_de", "preco_por", "preco_cnpj")
 # Nos formatos altos os benefícios pedem letra maior para equilibrar com o nome.
 _REFORCO_DA_LETRA = {"beneficios": 1.25}
+
+
+# Formatos de folder de um produto; o "encarte" tem outra estrutura.
+_FORMATOS_DE_FOLDER = ("post", "retrato", "story")
+# Até esta diferença de proporção (logaritmo; 0,25 ≈ 28%) vale o formato
+# pronto do modelo, com as áreas esticadas; acima disso, o layout automático.
+_TOLERANCIA = 0.25
+
+
+def resolver_formato(
+    modelo: ModeloVisual, formato: str, largura: int, altura: int
+) -> tuple[FormatoModelo, dict[str, Area]]:
+    """Formato do modelo mais parecido com largura × altura e suas áreas."""
+    proporcao = largura / altura
+    candidatos = [n for n in _FORMATOS_DE_FOLDER if n in modelo.formatos]
+    distancia = {
+        n: abs(math.log(proporcao / (modelo.formatos[n].largura / modelo.formatos[n].altura)))
+        for n in candidatos
+    }
+    melhor = min(distancia, key=distancia.get, default=None)
+    if melhor is not None and distancia[melhor] < _TOLERANCIA:
+        base = modelo.formatos[melhor]
+        return base, _escalar(
+            base.areas, largura / base.largura, altura / base.altura
+        )
+    base = modelo.formatos[formato]
+    return base, areas_para_tamanho(base, largura, altura)
 
 
 def areas_para_tamanho(

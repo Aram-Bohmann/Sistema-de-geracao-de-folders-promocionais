@@ -10,7 +10,9 @@ from pathlib import Path
 # Caminhos escritos nos modelos são relativos à raiz do projeto.
 _RAIZ = Path(__file__).resolve().parents[2]
 _COR_HEX = re.compile(r"#[0-9A-Fa-f]{6}")
-_FORMATOS = ("post", "story", "encarte")
+_FORMATOS = ("post", "retrato", "story", "encarte")
+_ANCORAS = ("topo", "base", "tela")
+_FORMAS = ("poligono", "retangulo", "onda", "irregular")
 _ALINHAMENTOS = ("esquerda", "centro", "direita")
 
 _logger = logging.getLogger(__name__)
@@ -40,6 +42,7 @@ class FormatoModelo:
     altura: int
     fundo: str | None               # caminho da imagem base ou None (cor sólida)
     areas: dict[str, Area]
+    decoracao: list[dict] | None = None  # None: vale a do modelo
 
 
 @dataclass
@@ -50,7 +53,8 @@ class ModeloVisual:
     nome: str
     fontes: dict[str, str]
     cores: dict[str, str]
-    formatos: dict[str, FormatoModelo]   # 'post', 'story', 'encarte'
+    formatos: dict[str, FormatoModelo]   # 'post', 'retrato', 'story', 'encarte'
+    decoracao: list[dict] = field(default_factory=list)  # formas e textos de fundo
 
     def cor(self, chave: str) -> str:
         """Cor em #RRGGBB."""
@@ -146,6 +150,7 @@ def _montar_modelo(dados: object) -> ModeloVisual:
         fontes=fontes,
         cores=cores,
         formatos=formatos,
+        decoracao=_decoracao(dados.get("decoracao", []), "decoracao", fontes, cores),
     )
 
 
@@ -164,10 +169,15 @@ def _montar_formato(
 
     chave_areas = f"{chave}.areas"
     areas = _objeto(_exigir(dados, "areas", chave), chave_areas)
+    decoracao = dados.get("decoracao")
     return FormatoModelo(
         largura=largura,
         altura=altura,
         fundo=fundo,
+        decoracao=(
+            None if decoracao is None
+            else _decoracao(decoracao, f"{chave}.decoracao", fontes, cores)
+        ),
         areas={
             nome: _montar_area(
                 valor, f"{chave_areas}.{nome}", largura, altura, fontes, cores
@@ -223,6 +233,76 @@ def _montar_area(
             )
 
     return area
+
+
+def _decoracao(
+    itens: object, chave: str, fontes: dict[str, str], cores: dict[str, str]
+) -> list[dict]:
+    """Confere cada forma ou texto de decoração."""
+    if not isinstance(itens, list):
+        raise _Falha(chave, "deve ser uma lista.")
+    for posicao, item in enumerate(itens):
+        onde = f"{chave}[{posicao}]"
+        if not isinstance(item, dict):
+            raise _Falha(onde, "deve ser um objeto JSON.")
+        tipo = item.get("tipo")
+        if tipo not in (*_FORMAS, "texto"):
+            raise _Falha(
+                f"{onde}.tipo",
+                f"valor {tipo!r}; use {', '.join((*_FORMAS, 'texto'))}.",
+            )
+        if item.get("ancora", "tela") not in _ANCORAS:
+            raise _Falha(f"{onde}.ancora", f"use {', '.join(_ANCORAS)}.")
+
+        cor = item.get("cor")
+        if not (isinstance(cor, str) and (cor in cores or _COR_HEX.fullmatch(cor))):
+            raise _Falha(f"{onde}.cor", f"{cor!r} não é uma cor do modelo nem #RRGGBB.")
+        if tipo == "texto":
+            _texto(item.get("texto"), f"{onde}.texto")
+            _referencia(item.get("fonte"), f"{onde}.fonte", fontes, "fontes")
+            if item.get("fonte") is None:
+                raise _Falha(f"{onde}.fonte", "chave obrigatória ausente.")
+
+        for nome, quantidade in (
+            ("pontos", None), ("caixa", 4)
+        ):
+            if nome in item:
+                _numeros(item[nome], f"{onde}.{nome}", quantidade)
+        exigido = {
+            "poligono": "pontos", "retangulo": "caixa",
+            "irregular": "caixa", "texto": "caixa",
+        }.get(tipo)
+        if exigido and exigido not in item:
+            raise _Falha(f"{onde}.{exigido}", "chave obrigatória ausente.")
+        if tipo == "onda":
+            for nome in ("altura", "amplitude", "periodos"):
+                if not isinstance(item.get(nome), (int, float)):
+                    raise _Falha(f"{onde}.{nome}", "deve ser um número.")
+        if tipo == "irregular" and not isinstance(item.get("amplitude"), (int, float)):
+            raise _Falha(f"{onde}.amplitude", "deve ser um número.")
+    return itens
+
+
+def _numeros(valor: object, chave: str, quantidade: int | None) -> None:
+    """Lista de números (caixa) ou de pares [x, y] (pontos)."""
+    if quantidade is not None:
+        valido = (
+            isinstance(valor, list) and len(valor) == quantidade
+            and all(isinstance(n, (int, float)) for n in valor)
+        )
+        motivo = f"deve ter {quantidade} números."
+    else:
+        valido = (
+            isinstance(valor, list) and len(valor) >= 3
+            and all(
+                isinstance(p, list) and len(p) == 2
+                and all(isinstance(n, (int, float)) for n in p)
+                for p in valor
+            )
+        )
+        motivo = "deve ser uma lista de pelo menos 3 pares [x, y]."
+    if not valido:
+        raise _Falha(chave, motivo)
 
 
 def _exigir(dados: dict, nome: str, prefixo: str = "") -> object:

@@ -15,6 +15,7 @@ from src.exportacao.lote import gerar_zip, nomes_unicos
 from src.leitura.fotos import associar_fotos, fotos_do_zip
 from src.leitura.planilha import LinhaPlanilha, ResultadoLeitura, ler_planilha
 from src.renderizacao.config_modelo import ModeloVisual
+from src.renderizacao.disposicao import PADRAO
 from src.renderizacao.folder import renderizar_folder
 from src.tratamento.fundo import remover_fundo, tem_transparencia
 
@@ -64,6 +65,7 @@ def gerar_folders(
     fotos_tratadas: dict[str, bytes],
     ao_avancar: Callable[[int, int], None] = lambda feitos, total: None,
     tamanho: tuple[int, int] | None = None,
+    disposicao: str = PADRAO,
 ) -> Geracao:
     """Gera os folders das linhas sem erro.
 
@@ -76,14 +78,16 @@ def gerar_folders(
         try:
             produto = linha.produto
             if remover_fundos and produto.foto:
-                foto = _sem_fundo(produto.foto, fotos_tratadas)
+                foto = sem_fundo(produto.foto, fotos_tratadas)
                 if not tem_transparencia(foto):
                     falhas.append(
                         f"Linha {linha.numero}: não foi possível remover o "
                         "fundo; a foto original foi usada."
                     )
                 produto = replace(produto, foto=foto)
-            imagem = renderizar_folder(produto, modelo, logo=logo, tamanho=tamanho)
+            imagem = renderizar_folder(
+                produto, modelo, logo=logo, tamanho=tamanho, disposicao=disposicao
+            )
             png = imagem_para_bytes(imagem, "PNG", dpi=dpi_para_largura(imagem.width))
             imagens.append(png)
             medida = "post" if tamanho is None else "x".join(map(str, tamanho))
@@ -103,7 +107,8 @@ def gerar_folders(
     )
 
 
-def _sem_fundo(foto: bytes, cache: dict[str, bytes]) -> bytes:
+def sem_fundo(foto: bytes, cache: dict[str, bytes]) -> bytes:
+    """Remove o fundo; o resultado fica em `cache` e a falha, não."""
     chave = hashlib.sha256(foto).hexdigest()
     if chave in cache:
         return cache[chave]

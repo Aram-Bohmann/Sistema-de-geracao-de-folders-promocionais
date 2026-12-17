@@ -1,0 +1,2647 @@
+{
+ "id": "oferta_verde",
+ "nome": "Oferta Verde",
+ "fontes": {
+  "titulo": "assets/fontes/Anton-Regular.ttf",
+  "texto": "assets/fontes/Montserrat-Regular.ttf",
+  "preco": "assets/fontes/Anton-Regular.ttf",
+  "deco": "assets/fontes/Anton-Regular.ttf"
+ },
+ "cores": {
+  "fundo": "#FEFEFE",
+  "azul": "#022D44",
+  "azul_claro": "#00405F",
+  "verde": "#36AC47",
+  "branco": "#FFFFFF",
+  "titulo": "#022D44",
+  "texto": "#022D44",
+  "preco_de": "#6C8190",
+  "preco_por": "#2C9A3D",
+  "faixa_cnpj": "#022D44",
+  "cnpj_texto": "#FFFFFF"
+ },
+ "formatos": {
+  "post": {
+   "largura": 1080,
+   "altura": 1080,
+   "fundo": null,
+   "decoracao": [
+    {
+     "tipo": "retangulo",
+     "ancora": "topo",
+     "caixa": [
+      0,
+      -0.72,
+      1,
+      0.0144
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0,
+       0.0
+      ],
+      [
+       0.6588,
+       0.0
+      ],
+      [
+       0.6588,
+       0.0022
+      ],
+      [
+       0,
+       0.0643
+      ]
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.6588,
+       0.0
+      ],
+      [
+       1,
+       0.0
+      ],
+      [
+       1,
+       0.0665
+      ],
+      [
+       0.6588,
+       0.1002
+      ]
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0,
+       0.0643
+      ],
+      [
+       0.6588,
+       0.0022
+      ],
+      [
+       0.6588,
+       0.1675
+      ],
+      [
+       0,
+       0.2296
+      ]
+     ],
+     "cor": "verde"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0,
+       0.2308
+      ],
+      [
+       0.1133,
+       0.2308
+      ],
+      [
+       0.1133,
+       0.2415
+      ],
+      [
+       0,
+       0.2514
+      ]
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.0,
+       0.0058
+      ],
+      [
+       0.0037,
+       0.0058
+      ],
+      [
+       0.0037,
+       0.0084
+      ],
+      [
+       0.0,
+       0.0084
+      ]
+     ],
+     "cor": "branco",
+     "repetir": {
+      "colunas": 12,
+      "dx": 0.0206,
+      "linhas": 4,
+      "dy": 0.0125
+     }
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.675,
+       0.0
+      ],
+      [
+       0.6875,
+       0.0
+      ],
+      [
+       0.6875,
+       0.0873
+      ],
+      [
+       0.675,
+       0.0886
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.6965,
+       0.0
+      ],
+      [
+       0.709,
+       0.0
+      ],
+      [
+       0.709,
+       0.0852
+      ],
+      [
+       0.6965,
+       0.0864
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.718,
+       0.0
+      ],
+      [
+       0.7305,
+       0.0
+      ],
+      [
+       0.7305,
+       0.0831
+      ],
+      [
+       0.718,
+       0.0843
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.7395,
+       0.0
+      ],
+      [
+       0.752,
+       0.0
+      ],
+      [
+       0.752,
+       0.0809
+      ],
+      [
+       0.7395,
+       0.0822
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.761,
+       0.0
+      ],
+      [
+       0.7735,
+       0.0
+      ],
+      [
+       0.7735,
+       0.0788
+      ],
+      [
+       0.761,
+       0.0801
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.7825,
+       0.0
+      ],
+      [
+       0.795,
+       0.0
+      ],
+      [
+       0.795,
+       0.0767
+      ],
+      [
+       0.7825,
+       0.0779
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.804,
+       0.0
+      ],
+      [
+       0.8165,
+       0.0
+      ],
+      [
+       0.8165,
+       0.0746
+      ],
+      [
+       0.804,
+       0.0758
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.8255,
+       0.0
+      ],
+      [
+       0.838,
+       0.0
+      ],
+      [
+       0.838,
+       0.0724
+      ],
+      [
+       0.8255,
+       0.0737
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.847,
+       0.0
+      ],
+      [
+       0.8595,
+       0.0
+      ],
+      [
+       0.8595,
+       0.0703
+      ],
+      [
+       0.847,
+       0.0716
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.8685,
+       0.0
+      ],
+      [
+       0.881,
+       0.0
+      ],
+      [
+       0.881,
+       0.0682
+      ],
+      [
+       0.8685,
+       0.0694
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.89,
+       0.0
+      ],
+      [
+       0.9025,
+       0.0
+      ],
+      [
+       0.9025,
+       0.0661
+      ],
+      [
+       0.89,
+       0.0673
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.9115,
+       0.0
+      ],
+      [
+       0.924,
+       0.0
+      ],
+      [
+       0.924,
+       0.0639
+      ],
+      [
+       0.9115,
+       0.0652
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.933,
+       0.0
+      ],
+      [
+       0.9455,
+       0.0
+      ],
+      [
+       0.9455,
+       0.0618
+      ],
+      [
+       0.933,
+       0.0631
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.9545,
+       0.0
+      ],
+      [
+       0.967,
+       0.0
+      ],
+      [
+       0.967,
+       0.0597
+      ],
+      [
+       0.9545,
+       0.0609
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.976,
+       0.0
+      ],
+      [
+       0.9885,
+       0.0
+      ],
+      [
+       0.9885,
+       0.0576
+      ],
+      [
+       0.976,
+       0.0588
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "texto",
+     "ancora": "topo",
+     "caixa": [
+      0.05,
+      0.054,
+      0.62,
+      0.18
+     ],
+     "texto": "OFERTA",
+     "fonte": "deco",
+     "cor": "branco",
+     "rotacao": 5.41
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "base",
+     "pontos": [
+      [
+       0,
+       0.0
+      ],
+      [
+       1,
+       0.0
+      ],
+      [
+       1,
+       0.1411
+      ],
+      [
+       0.21,
+       0.0896
+      ],
+      [
+       0,
+       0.0713
+      ]
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "base",
+     "pontos": [
+      [
+       0,
+       0.0
+      ],
+      [
+       0.21,
+       0.0
+      ],
+      [
+       0.21,
+       0.0896
+      ],
+      [
+       0,
+       0.0713
+      ]
+     ],
+     "cor": "azul_claro"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "base",
+     "pontos": [
+      [
+       0.778,
+       0.1501
+      ],
+      [
+       1,
+       0.1674
+      ],
+      [
+       1,
+       0.1588
+      ],
+      [
+       0.778,
+       0.1415
+      ]
+     ],
+     "cor": "verde"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "base",
+     "pontos": [
+      [
+       0,
+       0.0
+      ],
+      [
+       0.24,
+       0.0
+      ],
+      [
+       0.24,
+       0.0112
+      ],
+      [
+       0,
+       0.0112
+      ]
+     ],
+     "cor": "verde"
+    }
+   ],
+   "areas": {
+    "nome": {
+     "x": 70,
+     "y": 265,
+     "largura": 940,
+     "altura": 120,
+     "fonte": "titulo",
+     "tamanho_max": 76,
+     "tamanho_min": 38,
+     "cor": "titulo",
+     "alinhamento": "centro",
+     "max_linhas": 2
+    },
+    "foto": {
+     "x": 70,
+     "y": 400,
+     "largura": 470,
+     "altura": 355
+    },
+    "beneficios": {
+     "x": 570,
+     "y": 410,
+     "largura": 440,
+     "altura": 172,
+     "fonte": "texto",
+     "tamanho_max": 38,
+     "tamanho_min": 22,
+     "cor": "texto",
+     "marcador": "•"
+    },
+    "preco_de": {
+     "x": 570,
+     "y": 591,
+     "largura": 440,
+     "altura": 55,
+     "fonte": "texto",
+     "tamanho_max": 42,
+     "tamanho_min": 24,
+     "cor": "preco_de",
+     "alinhamento": "centro"
+    },
+    "preco_por": {
+     "x": 570,
+     "y": 646,
+     "largura": 440,
+     "altura": 130,
+     "fonte": "preco",
+     "tamanho_max": 130,
+     "tamanho_min": 60,
+     "cor": "preco_por",
+     "alinhamento": "centro"
+    },
+    "preco_cnpj": {
+     "x": 0,
+     "y": 833,
+     "largura": 1080,
+     "altura": 66,
+     "fonte": "titulo",
+     "tamanho_max": 44,
+     "tamanho_min": 26,
+     "cor": "cnpj_texto",
+     "alinhamento": "centro",
+     "fundo": "faixa_cnpj",
+     "rotulo": "CNPJ com I.E.: "
+    },
+    "selo": {
+     "x": 70,
+     "y": 905,
+     "largura": 190,
+     "altura": 50
+    }
+   }
+  },
+  "retrato": {
+   "largura": 1240,
+   "altura": 1754,
+   "fundo": null,
+   "decoracao": [
+    {
+     "tipo": "retangulo",
+     "ancora": "topo",
+     "caixa": [
+      0,
+      -1.0,
+      1,
+      0.02
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0,
+       0.0
+      ],
+      [
+       0.6588,
+       0.0
+      ],
+      [
+       0.6588,
+       0.0031
+      ],
+      [
+       0,
+       0.0893
+      ]
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.6588,
+       0.0
+      ],
+      [
+       1,
+       0.0
+      ],
+      [
+       1,
+       0.0924
+      ],
+      [
+       0.6588,
+       0.1392
+      ]
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0,
+       0.0893
+      ],
+      [
+       0.6588,
+       0.0031
+      ],
+      [
+       0.6588,
+       0.2327
+      ],
+      [
+       0,
+       0.3189
+      ]
+     ],
+     "cor": "verde"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0,
+       0.3206
+      ],
+      [
+       0.1133,
+       0.3206
+      ],
+      [
+       0.1133,
+       0.3354
+      ],
+      [
+       0,
+       0.3492
+      ]
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.0,
+       0.008
+      ],
+      [
+       0.0037,
+       0.008
+      ],
+      [
+       0.0037,
+       0.0117
+      ],
+      [
+       0.0,
+       0.0117
+      ]
+     ],
+     "cor": "branco",
+     "repetir": {
+      "colunas": 12,
+      "dx": 0.0206,
+      "linhas": 4,
+      "dy": 0.0125
+     }
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.675,
+       0.0
+      ],
+      [
+       0.6875,
+       0.0
+      ],
+      [
+       0.6875,
+       0.1213
+      ],
+      [
+       0.675,
+       0.123
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.6965,
+       0.0
+      ],
+      [
+       0.709,
+       0.0
+      ],
+      [
+       0.709,
+       0.1183
+      ],
+      [
+       0.6965,
+       0.12
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.718,
+       0.0
+      ],
+      [
+       0.7305,
+       0.0
+      ],
+      [
+       0.7305,
+       0.1154
+      ],
+      [
+       0.718,
+       0.1171
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.7395,
+       0.0
+      ],
+      [
+       0.752,
+       0.0
+      ],
+      [
+       0.752,
+       0.1124
+      ],
+      [
+       0.7395,
+       0.1141
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.761,
+       0.0
+      ],
+      [
+       0.7735,
+       0.0
+      ],
+      [
+       0.7735,
+       0.1095
+      ],
+      [
+       0.761,
+       0.1112
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.7825,
+       0.0
+      ],
+      [
+       0.795,
+       0.0
+      ],
+      [
+       0.795,
+       0.1065
+      ],
+      [
+       0.7825,
+       0.1082
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.804,
+       0.0
+      ],
+      [
+       0.8165,
+       0.0
+      ],
+      [
+       0.8165,
+       0.1036
+      ],
+      [
+       0.804,
+       0.1053
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.8255,
+       0.0
+      ],
+      [
+       0.838,
+       0.0
+      ],
+      [
+       0.838,
+       0.1006
+      ],
+      [
+       0.8255,
+       0.1023
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.847,
+       0.0
+      ],
+      [
+       0.8595,
+       0.0
+      ],
+      [
+       0.8595,
+       0.0977
+      ],
+      [
+       0.847,
+       0.0994
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.8685,
+       0.0
+      ],
+      [
+       0.881,
+       0.0
+      ],
+      [
+       0.881,
+       0.0947
+      ],
+      [
+       0.8685,
+       0.0964
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.89,
+       0.0
+      ],
+      [
+       0.9025,
+       0.0
+      ],
+      [
+       0.9025,
+       0.0918
+      ],
+      [
+       0.89,
+       0.0935
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.9115,
+       0.0
+      ],
+      [
+       0.924,
+       0.0
+      ],
+      [
+       0.924,
+       0.0888
+      ],
+      [
+       0.9115,
+       0.0905
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.933,
+       0.0
+      ],
+      [
+       0.9455,
+       0.0
+      ],
+      [
+       0.9455,
+       0.0859
+      ],
+      [
+       0.933,
+       0.0876
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.9545,
+       0.0
+      ],
+      [
+       0.967,
+       0.0
+      ],
+      [
+       0.967,
+       0.0829
+      ],
+      [
+       0.9545,
+       0.0846
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.976,
+       0.0
+      ],
+      [
+       0.9885,
+       0.0
+      ],
+      [
+       0.9885,
+       0.08
+      ],
+      [
+       0.976,
+       0.0817
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "texto",
+     "ancora": "topo",
+     "caixa": [
+      0.05,
+      0.075,
+      0.62,
+      0.25
+     ],
+     "texto": "OFERTA",
+     "fonte": "deco",
+     "cor": "branco",
+     "rotacao": 7.5
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "base",
+     "pontos": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0.196
+      ],
+      [
+       0.21,
+       0.1245
+      ],
+      [
+       0,
+       0.099
+      ]
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "base",
+     "pontos": [
+      [
+       0,
+       0
+      ],
+      [
+       0.21,
+       0
+      ],
+      [
+       0.21,
+       0.1245
+      ],
+      [
+       0,
+       0.099
+      ]
+     ],
+     "cor": "azul_claro"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "base",
+     "pontos": [
+      [
+       0.778,
+       0.2085
+      ],
+      [
+       1,
+       0.2325
+      ],
+      [
+       1,
+       0.2205
+      ],
+      [
+       0.778,
+       0.1965
+      ]
+     ],
+     "cor": "verde"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "base",
+     "pontos": [
+      [
+       0,
+       0
+      ],
+      [
+       0.24,
+       0
+      ],
+      [
+       0.24,
+       0.0155
+      ],
+      [
+       0,
+       0.0155
+      ]
+     ],
+     "cor": "verde"
+    }
+   ],
+   "areas": {
+    "nome": {
+     "x": 80,
+     "y": 412,
+     "largura": 1080,
+     "altura": 111,
+     "fonte": "titulo",
+     "tamanho_max": 87,
+     "tamanho_min": 34,
+     "cor": "titulo",
+     "alinhamento": "centro",
+     "max_linhas": 2
+    },
+    "foto": {
+     "x": 80,
+     "y": 544,
+     "largura": 1080,
+     "altura": 390
+    },
+    "beneficios": {
+     "x": 198,
+     "y": 955,
+     "largura": 843,
+     "altura": 146,
+     "fonte": "texto",
+     "tamanho_max": 44,
+     "tamanho_min": 25,
+     "cor": "texto",
+     "marcador": "•"
+    },
+    "preco_de": {
+     "x": 80,
+     "y": 1122,
+     "largura": 1080,
+     "altura": 52,
+     "fonte": "texto",
+     "tamanho_max": 48,
+     "tamanho_min": 28,
+     "cor": "preco_de",
+     "alinhamento": "centro"
+    },
+    "preco_por": {
+     "x": 80,
+     "y": 1195,
+     "largura": 1080,
+     "altura": 116,
+     "fonte": "preco",
+     "tamanho_max": 149,
+     "tamanho_min": 69,
+     "cor": "preco_por",
+     "alinhamento": "centro"
+    },
+    "preco_cnpj": {
+     "x": 0,
+     "y": 1332,
+     "largura": 1240,
+     "altura": 64,
+     "fonte": "titulo",
+     "tamanho_max": 51,
+     "tamanho_min": 30,
+     "cor": "cnpj_texto",
+     "alinhamento": "centro",
+     "fundo": "faixa_cnpj",
+     "rotulo": "CNPJ com I.E.: "
+    },
+    "selo": {
+     "x": 422,
+     "y": 1418,
+     "largura": 397,
+     "altura": 70
+    }
+   }
+  },
+  "story": {
+   "largura": 1080,
+   "altura": 1920,
+   "fundo": null,
+   "decoracao": [
+    {
+     "tipo": "retangulo",
+     "ancora": "topo",
+     "caixa": [
+      0,
+      -0.75,
+      1,
+      0.27
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0,
+       0.25
+      ],
+      [
+       0.6588,
+       0.25
+      ],
+      [
+       0.6588,
+       0.2531
+      ],
+      [
+       0,
+       0.3393
+      ]
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.6588,
+       0.25
+      ],
+      [
+       1,
+       0.25
+      ],
+      [
+       1,
+       0.3424
+      ],
+      [
+       0.6588,
+       0.3892
+      ]
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0,
+       0.3393
+      ],
+      [
+       0.6588,
+       0.2531
+      ],
+      [
+       0.6588,
+       0.4827
+      ],
+      [
+       0,
+       0.5689
+      ]
+     ],
+     "cor": "verde"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0,
+       0.5706
+      ],
+      [
+       0.1133,
+       0.5706
+      ],
+      [
+       0.1133,
+       0.5854
+      ],
+      [
+       0,
+       0.5992
+      ]
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.0,
+       0.258
+      ],
+      [
+       0.0037,
+       0.258
+      ],
+      [
+       0.0037,
+       0.2617
+      ],
+      [
+       0.0,
+       0.2617
+      ]
+     ],
+     "cor": "branco",
+     "repetir": {
+      "colunas": 12,
+      "dx": 0.0206,
+      "linhas": 4,
+      "dy": 0.0125
+     }
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.675,
+       0.25
+      ],
+      [
+       0.6875,
+       0.25
+      ],
+      [
+       0.6875,
+       0.3713
+      ],
+      [
+       0.675,
+       0.373
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.6965,
+       0.25
+      ],
+      [
+       0.709,
+       0.25
+      ],
+      [
+       0.709,
+       0.3683
+      ],
+      [
+       0.6965,
+       0.37
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.718,
+       0.25
+      ],
+      [
+       0.7305,
+       0.25
+      ],
+      [
+       0.7305,
+       0.3654
+      ],
+      [
+       0.718,
+       0.3671
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.7395,
+       0.25
+      ],
+      [
+       0.752,
+       0.25
+      ],
+      [
+       0.752,
+       0.3624
+      ],
+      [
+       0.7395,
+       0.3641
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.761,
+       0.25
+      ],
+      [
+       0.7735,
+       0.25
+      ],
+      [
+       0.7735,
+       0.3595
+      ],
+      [
+       0.761,
+       0.3612
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.7825,
+       0.25
+      ],
+      [
+       0.795,
+       0.25
+      ],
+      [
+       0.795,
+       0.3565
+      ],
+      [
+       0.7825,
+       0.3582
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.804,
+       0.25
+      ],
+      [
+       0.8165,
+       0.25
+      ],
+      [
+       0.8165,
+       0.3536
+      ],
+      [
+       0.804,
+       0.3553
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.8255,
+       0.25
+      ],
+      [
+       0.838,
+       0.25
+      ],
+      [
+       0.838,
+       0.3506
+      ],
+      [
+       0.8255,
+       0.3523
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.847,
+       0.25
+      ],
+      [
+       0.8595,
+       0.25
+      ],
+      [
+       0.8595,
+       0.3477
+      ],
+      [
+       0.847,
+       0.3494
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.8685,
+       0.25
+      ],
+      [
+       0.881,
+       0.25
+      ],
+      [
+       0.881,
+       0.3447
+      ],
+      [
+       0.8685,
+       0.3464
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.89,
+       0.25
+      ],
+      [
+       0.9025,
+       0.25
+      ],
+      [
+       0.9025,
+       0.3418
+      ],
+      [
+       0.89,
+       0.3435
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.9115,
+       0.25
+      ],
+      [
+       0.924,
+       0.25
+      ],
+      [
+       0.924,
+       0.3388
+      ],
+      [
+       0.9115,
+       0.3405
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.933,
+       0.25
+      ],
+      [
+       0.9455,
+       0.25
+      ],
+      [
+       0.9455,
+       0.3359
+      ],
+      [
+       0.933,
+       0.3376
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.9545,
+       0.25
+      ],
+      [
+       0.967,
+       0.25
+      ],
+      [
+       0.967,
+       0.3329
+      ],
+      [
+       0.9545,
+       0.3346
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.976,
+       0.25
+      ],
+      [
+       0.9885,
+       0.25
+      ],
+      [
+       0.9885,
+       0.33
+      ],
+      [
+       0.976,
+       0.3317
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "texto",
+     "ancora": "topo",
+     "caixa": [
+      0.05,
+      0.325,
+      0.62,
+      0.5
+     ],
+     "texto": "OFERTA",
+     "fonte": "deco",
+     "cor": "branco",
+     "rotacao": 7.5
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "base",
+     "pontos": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0.196
+      ],
+      [
+       0.21,
+       0.1245
+      ],
+      [
+       0,
+       0.099
+      ]
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "base",
+     "pontos": [
+      [
+       0,
+       0
+      ],
+      [
+       0.21,
+       0
+      ],
+      [
+       0.21,
+       0.1245
+      ],
+      [
+       0,
+       0.099
+      ]
+     ],
+     "cor": "azul_claro"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "base",
+     "pontos": [
+      [
+       0.778,
+       0.2085
+      ],
+      [
+       1,
+       0.2325
+      ],
+      [
+       1,
+       0.2205
+      ],
+      [
+       0.778,
+       0.1965
+      ]
+     ],
+     "cor": "verde"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "base",
+     "pontos": [
+      [
+       0,
+       0
+      ],
+      [
+       0.24,
+       0
+      ],
+      [
+       0.24,
+       0.0155
+      ],
+      [
+       0,
+       0.0155
+      ]
+     ],
+     "cor": "verde"
+    }
+   ],
+   "areas": {
+    "nome": {
+     "x": 70,
+     "y": 656,
+     "largura": 940,
+     "altura": 141,
+     "fonte": "titulo",
+     "tamanho_max": 76,
+     "tamanho_min": 30,
+     "cor": "titulo",
+     "alinhamento": "centro",
+     "max_linhas": 2
+    },
+    "foto": {
+     "x": 70,
+     "y": 820,
+     "largura": 940,
+     "altura": 254
+    },
+    "beneficios": {
+     "x": 173,
+     "y": 1096,
+     "largura": 734,
+     "altura": 103,
+     "fonte": "texto",
+     "tamanho_max": 38,
+     "tamanho_min": 22,
+     "cor": "texto",
+     "marcador": "•"
+    },
+    "preco_de": {
+     "x": 70,
+     "y": 1223,
+     "largura": 940,
+     "altura": 42,
+     "fonte": "texto",
+     "tamanho_max": 42,
+     "tamanho_min": 24,
+     "cor": "preco_de",
+     "alinhamento": "centro"
+    },
+    "preco_por": {
+     "x": 70,
+     "y": 1288,
+     "largura": 940,
+     "altura": 94,
+     "fonte": "preco",
+     "tamanho_max": 130,
+     "tamanho_min": 60,
+     "cor": "preco_por",
+     "alinhamento": "centro"
+    },
+    "preco_cnpj": {
+     "x": 0,
+     "y": 1405,
+     "largura": 1080,
+     "altura": 52,
+     "fonte": "titulo",
+     "tamanho_max": 44,
+     "tamanho_min": 26,
+     "cor": "cnpj_texto",
+     "alinhamento": "centro",
+     "fundo": "faixa_cnpj",
+     "rotulo": "CNPJ com I.E.: "
+    },
+    "selo": {
+     "x": 367,
+     "y": 1480,
+     "largura": 346,
+     "altura": 56
+    }
+   }
+  },
+  "encarte": {
+   "largura": 1240,
+   "altura": 1754,
+   "fundo": null,
+   "decoracao": [
+    {
+     "tipo": "retangulo",
+     "ancora": "topo",
+     "caixa": [
+      0,
+      -1.0,
+      1,
+      0.02
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0,
+       0.0
+      ],
+      [
+       0.6588,
+       0.0
+      ],
+      [
+       0.6588,
+       0.0031
+      ],
+      [
+       0,
+       0.0893
+      ]
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.6588,
+       0.0
+      ],
+      [
+       1,
+       0.0
+      ],
+      [
+       1,
+       0.0924
+      ],
+      [
+       0.6588,
+       0.1392
+      ]
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0,
+       0.0893
+      ],
+      [
+       0.6588,
+       0.0031
+      ],
+      [
+       0.6588,
+       0.2327
+      ],
+      [
+       0,
+       0.3189
+      ]
+     ],
+     "cor": "verde"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0,
+       0.3206
+      ],
+      [
+       0.1133,
+       0.3206
+      ],
+      [
+       0.1133,
+       0.3354
+      ],
+      [
+       0,
+       0.3492
+      ]
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.0,
+       0.008
+      ],
+      [
+       0.0037,
+       0.008
+      ],
+      [
+       0.0037,
+       0.0117
+      ],
+      [
+       0.0,
+       0.0117
+      ]
+     ],
+     "cor": "branco",
+     "repetir": {
+      "colunas": 12,
+      "dx": 0.0206,
+      "linhas": 4,
+      "dy": 0.0125
+     }
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.675,
+       0.0
+      ],
+      [
+       0.6875,
+       0.0
+      ],
+      [
+       0.6875,
+       0.1213
+      ],
+      [
+       0.675,
+       0.123
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.6965,
+       0.0
+      ],
+      [
+       0.709,
+       0.0
+      ],
+      [
+       0.709,
+       0.1183
+      ],
+      [
+       0.6965,
+       0.12
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.718,
+       0.0
+      ],
+      [
+       0.7305,
+       0.0
+      ],
+      [
+       0.7305,
+       0.1154
+      ],
+      [
+       0.718,
+       0.1171
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.7395,
+       0.0
+      ],
+      [
+       0.752,
+       0.0
+      ],
+      [
+       0.752,
+       0.1124
+      ],
+      [
+       0.7395,
+       0.1141
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.761,
+       0.0
+      ],
+      [
+       0.7735,
+       0.0
+      ],
+      [
+       0.7735,
+       0.1095
+      ],
+      [
+       0.761,
+       0.1112
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.7825,
+       0.0
+      ],
+      [
+       0.795,
+       0.0
+      ],
+      [
+       0.795,
+       0.1065
+      ],
+      [
+       0.7825,
+       0.1082
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.804,
+       0.0
+      ],
+      [
+       0.8165,
+       0.0
+      ],
+      [
+       0.8165,
+       0.1036
+      ],
+      [
+       0.804,
+       0.1053
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.8255,
+       0.0
+      ],
+      [
+       0.838,
+       0.0
+      ],
+      [
+       0.838,
+       0.1006
+      ],
+      [
+       0.8255,
+       0.1023
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.847,
+       0.0
+      ],
+      [
+       0.8595,
+       0.0
+      ],
+      [
+       0.8595,
+       0.0977
+      ],
+      [
+       0.847,
+       0.0994
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.8685,
+       0.0
+      ],
+      [
+       0.881,
+       0.0
+      ],
+      [
+       0.881,
+       0.0947
+      ],
+      [
+       0.8685,
+       0.0964
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.89,
+       0.0
+      ],
+      [
+       0.9025,
+       0.0
+      ],
+      [
+       0.9025,
+       0.0918
+      ],
+      [
+       0.89,
+       0.0935
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.9115,
+       0.0
+      ],
+      [
+       0.924,
+       0.0
+      ],
+      [
+       0.924,
+       0.0888
+      ],
+      [
+       0.9115,
+       0.0905
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.933,
+       0.0
+      ],
+      [
+       0.9455,
+       0.0
+      ],
+      [
+       0.9455,
+       0.0859
+      ],
+      [
+       0.933,
+       0.0876
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.9545,
+       0.0
+      ],
+      [
+       0.967,
+       0.0
+      ],
+      [
+       0.967,
+       0.0829
+      ],
+      [
+       0.9545,
+       0.0846
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "topo",
+     "pontos": [
+      [
+       0.976,
+       0.0
+      ],
+      [
+       0.9885,
+       0.0
+      ],
+      [
+       0.9885,
+       0.08
+      ],
+      [
+       0.976,
+       0.0817
+      ]
+     ],
+     "cor": "branco"
+    },
+    {
+     "tipo": "texto",
+     "ancora": "topo",
+     "caixa": [
+      0.05,
+      0.075,
+      0.62,
+      0.25
+     ],
+     "texto": "OFERTA",
+     "fonte": "deco",
+     "cor": "branco",
+     "rotacao": 7.5
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "base",
+     "pontos": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0.196
+      ],
+      [
+       0.21,
+       0.1245
+      ],
+      [
+       0,
+       0.099
+      ]
+     ],
+     "cor": "azul"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "base",
+     "pontos": [
+      [
+       0,
+       0
+      ],
+      [
+       0.21,
+       0
+      ],
+      [
+       0.21,
+       0.1245
+      ],
+      [
+       0,
+       0.099
+      ]
+     ],
+     "cor": "azul_claro"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "base",
+     "pontos": [
+      [
+       0.778,
+       0.2085
+      ],
+      [
+       1,
+       0.2325
+      ],
+      [
+       1,
+       0.2205
+      ],
+      [
+       0.778,
+       0.1965
+      ]
+     ],
+     "cor": "verde"
+    },
+    {
+     "tipo": "poligono",
+     "ancora": "base",
+     "pontos": [
+      [
+       0,
+       0
+      ],
+      [
+       0.24,
+       0
+      ],
+      [
+       0.24,
+       0.0155
+      ],
+      [
+       0,
+       0.0155
+      ]
+     ],
+     "cor": "verde"
+    }
+   ],
+   "areas": {
+    "cabecalho": {
+     "x": 60,
+     "y": 410,
+     "largura": 1120,
+     "altura": 70,
+     "fonte": "titulo",
+     "tamanho_max": 60,
+     "tamanho_min": 28,
+     "cor": "titulo",
+     "alinhamento": "centro"
+    },
+    "grade": {
+     "x": 60,
+     "y": 490,
+     "largura": 1120,
+     "altura": 960
+    },
+    "rodape": {
+     "x": 60,
+     "y": 1460,
+     "largura": 1120,
+     "altura": 45,
+     "fonte": "texto",
+     "tamanho_max": 26,
+     "tamanho_min": 14,
+     "cor": "texto",
+     "alinhamento": "centro"
+    }
+   }
+  }
+ }
+}

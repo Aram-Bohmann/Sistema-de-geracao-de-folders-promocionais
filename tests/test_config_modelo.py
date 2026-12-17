@@ -14,7 +14,7 @@ from src.renderizacao.config_modelo import (
     listar_modelos,
 )
 
-CLASSICO = Path(__file__).resolve().parents[1] / "modelos" / "classico.json"
+CLASSICO = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "classico.json"
 
 
 @pytest.fixture
@@ -167,4 +167,6 @@ def test_listar_padrao_funciona_de_qualquer_pasta(
 ) -> None:
     monkeypatch.chdir(tmp_path)
 
-    assert "classico" in [modelo.id for modelo in listar_modelos()]
+    ids = {modelo.id for modelo in listar_modelos()}
+
+    assert ids == {"oferta_amarela", "black_friday", "oferta_verde"}

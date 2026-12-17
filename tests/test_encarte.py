@@ -14,7 +14,7 @@ from src.renderizacao import folder
 from src.renderizacao.config_modelo import carregar_modelo
 from src.renderizacao.encarte import renderizar_encarte
 
-CLASSICO = Path(__file__).resolve().parents[1] / "modelos" / "classico.json"
+CLASSICO = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "classico.json"
 MODELO = carregar_modelo(CLASSICO)
 
 

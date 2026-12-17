@@ -9,7 +9,9 @@ from PIL import Image, ImageDraw, ImageOps
 from src.dados.formatacao import formatar_brl
 from src.dados.produto import Produto
 from src.renderizacao.config_modelo import Area, ErroModelo, ModeloVisual
-from src.renderizacao.layout import areas_para_tamanho
+from src.renderizacao.decoracao import desenhar_decoracao
+from src.renderizacao.disposicao import PADRAO, aplicar_disposicao
+from src.renderizacao.layout import resolver_formato
 from src.renderizacao.texto import TextoAjustado, ajustar_texto, desenhar_texto
 
 _RAIZ = Path(__file__).resolve().parents[2]
@@ -18,7 +20,8 @@ _RAIZ = Path(__file__).resolve().parents[2]
 def renderizar_folder(produto: Produto, modelo: ModeloVisual,
                       formato: str = 'post', logo: bytes | None = None,
                       placeholder: Path = Path('assets/placeholders/produto.png'),
-                      tamanho: tuple[int, int] | None = None) -> Image.Image:
+                      tamanho: tuple[int, int] | None = None,
+                      disposicao: str = PADRAO) -> Image.Image:
     '''Retorna imagem RGBA no tamanho do formato (ou em `tamanho`, se informado).
 
     Não salva nada em disco.
@@ -27,14 +30,18 @@ def renderizar_folder(produto: Produto, modelo: ModeloVisual,
         raise ErroModelo(f"Modelo '{modelo.id}' não tem o formato '{formato}'.")
     tela = modelo.formatos[formato]
     largura, altura = tamanho or (tela.largura, tela.altura)
-    areas = (
-        tela.areas if (largura, altura) == (tela.largura, tela.altura)
-        else areas_para_tamanho(tela, largura, altura)
-    )
+    areas = tela.areas
+    if (largura, altura) != (tela.largura, tela.altura):
+        tela, areas = resolver_formato(modelo, formato, largura, altura)
     imagem = criar_tela(
         (largura, altura), tela.fundo,
         modelo.cor("fundo") if tela.fundo is None else None,
     )
+    desenhar_decoracao(
+        imagem, modelo,
+        modelo.decoracao if tela.decoracao is None else tela.decoracao,
+    )
+    areas = aplicar_disposicao(areas, disposicao, produto, bool(logo))
     desenhar_produto(imagem, modelo, areas, produto, placeholder)
     if "selo" in areas and logo:
         colar_imagem(imagem, areas["selo"], BytesIO(logo))

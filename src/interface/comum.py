@@ -8,6 +8,7 @@ import streamlit as st
 from PIL import Image
 
 from src.renderizacao.config_modelo import ModeloVisual, listar_modelos
+from src.renderizacao.disposicao import DISPOSICOES
 from src.renderizacao.layout import (
     LIMITE_MAXIMO,
     LIMITE_MINIMO,
@@ -38,6 +39,15 @@ def mostrar_barra_lateral() -> None:
             st.image(st.session_state["logo"], width=140)
 
         st.session_state["tamanho"] = _escolher_tamanho()
+        rotulo = st.selectbox(
+            "Disposição dos elementos",
+            list(DISPOSICOES.values()),
+            key="disposicao_id",
+            help="Muda a posição da foto, do nome, dos benefícios e dos preços.",
+        )
+        st.session_state["disposicao"] = next(
+            chave for chave, nome in DISPOSICOES.items() if nome == rotulo
+        )
 
         if not modelos:
             st.session_state["modelo"] = None

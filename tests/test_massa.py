@@ -14,7 +14,7 @@ from src.exportacao import massa
 from src.renderizacao.config_modelo import carregar_modelo
 
 MODELO = carregar_modelo(
-    Path(__file__).resolve().parents[1] / "modelos" / "classico.json"
+    Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "classico.json"
 )
 PLANILHA = (
     "nome;preco;foto\nRação;10,00;a.png\nColeira;abc;\nRação;12,00;a.png\n"

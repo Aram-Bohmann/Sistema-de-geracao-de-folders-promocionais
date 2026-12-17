@@ -1,0 +1,485 @@
+{
+ "id": "oferta_amarela",
+ "nome": "Oferta Amarela",
+ "fontes": {
+  "titulo": "assets/fontes/Montserrat-ExtraBold.ttf",
+  "texto": "assets/fontes/Montserrat-Regular.ttf",
+  "preco": "assets/fontes/LilitaOne-Regular.ttf",
+  "deco": "assets/fontes/LilitaOne-Regular.ttf"
+ },
+ "cores": {
+  "fundo": "#FFEF11",
+  "vermelho": "#EB3238",
+  "branco": "#FFFFFF",
+  "titulo": "#262626",
+  "texto": "#262626",
+  "preco_de": "#5E5E5E",
+  "preco_por": "#D7262E",
+  "faixa_cnpj": "#EB3238",
+  "cnpj_texto": "#FFFFFF"
+ },
+ "formatos": {
+  "post": {
+   "largura": 1080,
+   "altura": 1080,
+   "fundo": null,
+   "decoracao": [
+    {
+     "tipo": "retangulo",
+     "ancora": "topo",
+     "caixa": [
+      0.03,
+      0.035,
+      0.97,
+      0.235
+     ],
+     "raio": 0.05,
+     "contorno": 0.006,
+     "cor": "vermelho"
+    },
+    {
+     "tipo": "retangulo",
+     "ancora": "topo",
+     "caixa": [
+      0.045,
+      0.05,
+      0.955,
+      0.22
+     ],
+     "raio": 0.04,
+     "cor": "vermelho"
+    },
+    {
+     "tipo": "texto",
+     "ancora": "topo",
+     "caixa": [
+      0.1,
+      0.058,
+      0.9,
+      0.212
+     ],
+     "texto": "OFERTA",
+     "fonte": "deco",
+     "cor": "branco"
+    },
+    {
+     "tipo": "onda",
+     "ancora": "base",
+     "altura": 0.062,
+     "amplitude": 0.011,
+     "periodos": 1.0,
+     "fase": 0.6,
+     "cor": "vermelho"
+    }
+   ],
+   "areas": {
+    "nome": {
+     "x": 70,
+     "y": 262,
+     "largura": 940,
+     "altura": 120,
+     "fonte": "titulo",
+     "tamanho_max": 76,
+     "tamanho_min": 38,
+     "cor": "titulo",
+     "alinhamento": "centro",
+     "max_linhas": 2
+    },
+    "foto": {
+     "x": 70,
+     "y": 397,
+     "largura": 470,
+     "altura": 405
+    },
+    "beneficios": {
+     "x": 570,
+     "y": 407,
+     "largura": 440,
+     "altura": 192,
+     "fonte": "texto",
+     "tamanho_max": 38,
+     "tamanho_min": 22,
+     "cor": "texto",
+     "marcador": "•"
+    },
+    "preco_de": {
+     "x": 570,
+     "y": 609,
+     "largura": 440,
+     "altura": 55,
+     "fonte": "texto",
+     "tamanho_max": 42,
+     "tamanho_min": 24,
+     "cor": "preco_de",
+     "alinhamento": "centro"
+    },
+    "preco_por": {
+     "x": 570,
+     "y": 664,
+     "largura": 440,
+     "altura": 130,
+     "fonte": "preco",
+     "tamanho_max": 130,
+     "tamanho_min": 60,
+     "cor": "preco_por",
+     "alinhamento": "centro"
+    },
+    "preco_cnpj": {
+     "x": 0,
+     "y": 880,
+     "largura": 1080,
+     "altura": 66,
+     "fonte": "titulo",
+     "tamanho_max": 44,
+     "tamanho_min": 26,
+     "cor": "cnpj_texto",
+     "alinhamento": "centro",
+     "fundo": "faixa_cnpj",
+     "rotulo": "CNPJ com I.E.: "
+    },
+    "selo": {
+     "x": 70,
+     "y": 952,
+     "largura": 190,
+     "altura": 50
+    }
+   }
+  },
+  "retrato": {
+   "largura": 1240,
+   "altura": 1754,
+   "fundo": null,
+   "decoracao": [
+    {
+     "tipo": "retangulo",
+     "ancora": "topo",
+     "caixa": [
+      0.03,
+      0.035,
+      0.97,
+      0.235
+     ],
+     "raio": 0.05,
+     "contorno": 0.006,
+     "cor": "vermelho"
+    },
+    {
+     "tipo": "retangulo",
+     "ancora": "topo",
+     "caixa": [
+      0.045,
+      0.05,
+      0.955,
+      0.22
+     ],
+     "raio": 0.04,
+     "cor": "vermelho"
+    },
+    {
+     "tipo": "texto",
+     "ancora": "topo",
+     "caixa": [
+      0.1,
+      0.058,
+      0.9,
+      0.212
+     ],
+     "texto": "OFERTA",
+     "fonte": "deco",
+     "cor": "branco"
+    },
+    {
+     "tipo": "onda",
+     "ancora": "base",
+     "altura": 0.062,
+     "amplitude": 0.011,
+     "periodos": 1.0,
+     "fase": 0.6,
+     "cor": "vermelho"
+    }
+   ],
+   "areas": {
+    "nome": {
+     "x": 80,
+     "y": 330,
+     "largura": 1080,
+     "altura": 138,
+     "fonte": "titulo",
+     "tamanho_max": 87,
+     "tamanho_min": 34,
+     "cor": "titulo",
+     "alinhamento": "centro",
+     "max_linhas": 2
+    },
+    "foto": {
+     "x": 80,
+     "y": 489,
+     "largura": 1080,
+     "altura": 487
+    },
+    "beneficios": {
+     "x": 198,
+     "y": 996,
+     "largura": 843,
+     "altura": 182,
+     "fonte": "texto",
+     "tamanho_max": 44,
+     "tamanho_min": 25,
+     "cor": "texto",
+     "marcador": "•"
+    },
+    "preco_de": {
+     "x": 80,
+     "y": 1199,
+     "largura": 1080,
+     "altura": 65,
+     "fonte": "texto",
+     "tamanho_max": 48,
+     "tamanho_min": 28,
+     "cor": "preco_de",
+     "alinhamento": "centro"
+    },
+    "preco_por": {
+     "x": 80,
+     "y": 1286,
+     "largura": 1080,
+     "altura": 145,
+     "fonte": "preco",
+     "tamanho_max": 149,
+     "tamanho_min": 69,
+     "cor": "preco_por",
+     "alinhamento": "centro"
+    },
+    "preco_cnpj": {
+     "x": 0,
+     "y": 1452,
+     "largura": 1240,
+     "altura": 80,
+     "fonte": "titulo",
+     "tamanho_max": 51,
+     "tamanho_min": 30,
+     "cor": "cnpj_texto",
+     "alinhamento": "centro",
+     "fundo": "faixa_cnpj",
+     "rotulo": "CNPJ com I.E.: "
+    },
+    "selo": {
+     "x": 422,
+     "y": 1553,
+     "largura": 397,
+     "altura": 87
+    }
+   }
+  },
+  "story": {
+   "largura": 1080,
+   "altura": 1920,
+   "fundo": null,
+   "decoracao": [
+    {
+     "tipo": "retangulo",
+     "ancora": "topo",
+     "caixa": [
+      0.03,
+      0.285,
+      0.97,
+      0.485
+     ],
+     "raio": 0.05,
+     "contorno": 0.006,
+     "cor": "vermelho"
+    },
+    {
+     "tipo": "retangulo",
+     "ancora": "topo",
+     "caixa": [
+      0.045,
+      0.3,
+      0.955,
+      0.47
+     ],
+     "raio": 0.04,
+     "cor": "vermelho"
+    },
+    {
+     "tipo": "texto",
+     "ancora": "topo",
+     "caixa": [
+      0.1,
+      0.308,
+      0.9,
+      0.462
+     ],
+     "texto": "OFERTA",
+     "fonte": "deco",
+     "cor": "branco"
+    },
+    {
+     "tipo": "onda",
+     "ancora": "base",
+     "altura": 0.062,
+     "amplitude": 0.011,
+     "periodos": 1.0,
+     "fase": 0.6,
+     "cor": "vermelho"
+    }
+   ],
+   "areas": {
+    "nome": {
+     "x": 70,
+     "y": 522,
+     "largura": 940,
+     "altura": 166,
+     "fonte": "titulo",
+     "tamanho_max": 76,
+     "tamanho_min": 30,
+     "cor": "titulo",
+     "alinhamento": "centro",
+     "max_linhas": 2
+    },
+    "foto": {
+     "x": 70,
+     "y": 711,
+     "largura": 940,
+     "altura": 299
+    },
+    "beneficios": {
+     "x": 173,
+     "y": 1034,
+     "largura": 734,
+     "altura": 122,
+     "fonte": "texto",
+     "tamanho_max": 38,
+     "tamanho_min": 22,
+     "cor": "texto",
+     "marcador": "•"
+    },
+    "preco_de": {
+     "x": 70,
+     "y": 1179,
+     "largura": 940,
+     "altura": 50,
+     "fonte": "texto",
+     "tamanho_max": 42,
+     "tamanho_min": 24,
+     "cor": "preco_de",
+     "alinhamento": "centro"
+    },
+    "preco_por": {
+     "x": 70,
+     "y": 1252,
+     "largura": 940,
+     "altura": 111,
+     "fonte": "preco",
+     "tamanho_max": 130,
+     "tamanho_min": 60,
+     "cor": "preco_por",
+     "alinhamento": "centro"
+    },
+    "preco_cnpj": {
+     "x": 0,
+     "y": 1386,
+     "largura": 1080,
+     "altura": 61,
+     "fonte": "titulo",
+     "tamanho_max": 44,
+     "tamanho_min": 26,
+     "cor": "cnpj_texto",
+     "alinhamento": "centro",
+     "fundo": "faixa_cnpj",
+     "rotulo": "CNPJ com I.E.: "
+    },
+    "selo": {
+     "x": 367,
+     "y": 1470,
+     "largura": 346,
+     "altura": 66
+    }
+   }
+  },
+  "encarte": {
+   "largura": 1240,
+   "altura": 1754,
+   "fundo": null,
+   "decoracao": [
+    {
+     "tipo": "retangulo",
+     "ancora": "topo",
+     "caixa": [
+      0.03,
+      0.035,
+      0.97,
+      0.235
+     ],
+     "raio": 0.05,
+     "contorno": 0.006,
+     "cor": "vermelho"
+    },
+    {
+     "tipo": "retangulo",
+     "ancora": "topo",
+     "caixa": [
+      0.045,
+      0.05,
+      0.955,
+      0.22
+     ],
+     "raio": 0.04,
+     "cor": "vermelho"
+    },
+    {
+     "tipo": "texto",
+     "ancora": "topo",
+     "caixa": [
+      0.1,
+      0.058,
+      0.9,
+      0.212
+     ],
+     "texto": "OFERTA",
+     "fonte": "deco",
+     "cor": "branco"
+    },
+    {
+     "tipo": "onda",
+     "ancora": "base",
+     "altura": 0.062,
+     "amplitude": 0.011,
+     "periodos": 1.0,
+     "fase": 0.6,
+     "cor": "vermelho"
+    }
+   ],
+   "areas": {
+    "cabecalho": {
+     "x": 60,
+     "y": 305,
+     "largura": 1120,
+     "altura": 70,
+     "fonte": "titulo",
+     "tamanho_max": 60,
+     "tamanho_min": 28,
+     "cor": "titulo",
+     "alinhamento": "centro"
+    },
+    "grade": {
+     "x": 60,
+     "y": 390,
+     "largura": 1120,
+     "altura": 1195
+    },
+    "rodape": {
+     "x": 60,
+     "y": 1590,
+     "largura": 1120,
+     "altura": 45,
+     "fonte": "texto",
+     "tamanho_max": 26,
+     "tamanho_min": 14,
+     "cor": "texto",
+     "alinhamento": "centro"
+    }
+   }
+  }
+ }
+}
